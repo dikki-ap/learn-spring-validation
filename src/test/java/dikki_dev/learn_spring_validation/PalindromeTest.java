@@ -28,4 +28,13 @@ public class PalindromeTest {
         Set<ConstraintViolation<Foo>> constraintViolations = validator.validate(new Foo("kodok"));
         Assertions.assertTrue(constraintViolations.isEmpty());
     }
+
+    @Test
+    void testPalindromeMessage(){
+        Set<ConstraintViolation<Foo>> constraintViolations = validator.validate(new Foo("Dikki"));
+
+        String message = constraintViolations.stream().findFirst().get().getMessage();
+
+        Assertions.assertEquals("Data bukan Palindrome", message);
+    }
 }

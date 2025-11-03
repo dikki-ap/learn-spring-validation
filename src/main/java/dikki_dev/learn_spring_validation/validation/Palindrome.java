@@ -12,6 +12,7 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface Palindrome {
 
+    // Mengambil default message dari "messages.properties" atau bisa menggunakan Internalization juga
     String message() default "{Palindrome.message}";
 
     Class<?>[] groups() default {};
